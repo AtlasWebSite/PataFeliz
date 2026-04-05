@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PataFeliz – Pet Shop & Veterinária</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #FDF6EE;
+    --rust: #E8602C;
+    --rust-dark: #C44A1A;
+    --teal: #2D7D8A;
+    --teal-light: #3A9BAA;
+    --charcoal: #1E1E1E;
+    --mid: #5A5A5A;
+    --light: #F0EAE0;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; background: var(--sand); color: var(--charcoal); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 64px; height: 72px;
+    background: var(--charcoal);
+    transition: height 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    color: var(--white); letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--rust); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.65);
+    font-size: 0.88rem; font-weight: 400; letter-spacing: 0.04em;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-pill {
+    background: var(--rust) !important; color: var(--white) !important;
+    padding: 9px 22px; border-radius: 100px; font-weight: 700 !important;
+    transition: background 0.3s !important;
+  }
+
+  .nav-pill:hover { background: var(--rust-dark) !important; }
+
+  /* HERO */
+  .hero {
+    padding-top: 72px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 55% 45%;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: var(--rust);
+    border-radius: 50%;
+    top: -200px; right: -100px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(232,96,44,0.15); border: 1px solid rgba(232,96,44,0.3);
+    color: var(--rust); border-radius: 100px; padding: 8px 18px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 32px; width: fit-content;
+    opacity: 0; animation: slideIn 0.7s 0.2s forwards;
+  }
+
+  .hero-badge::before { content: '🐾'; font-size: 1rem; }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 5.5vw, 6rem);
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    opacity: 0; animation: slideIn 0.7s 0.35s forwards;
+  }
+
+  .hero-title .highlight { color: var(--rust); }
+
+  .hero-desc {
+    font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.55);
+    max-width: 480px; margin-bottom: 48px; font-weight: 300;
+    opacity: 0; animation: slideIn 0.7s 0.5s forwards;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: slideIn 0.7s 0.65s forwards;
+  }
+
+  .btn-rust {
+    background: var(--rust); color: var(--white); border: none;
+    padding: 16px 36px; border-radius: 100px; font-size: 0.95rem;
+    font-weight: 700; font-family: 'Syne', sans-serif; text-decoration: none;
+    cursor: pointer; transition: all 0.3s; letter-spacing: 0.02em;
+  }
+
+  .btn-rust:hover { background: var(--rust-dark); transform: scale(1.04); box-shadow: 0 12px 32px rgba(232,96,44,0.4); }
+
+  .btn-outline-w {
+    background: transparent; color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.25); padding: 16px 36px;
+    border-radius: 100px; font-size: 0.95rem; font-weight: 400;
+    text-decoration: none; transition: all 0.3s;
+  }
+
+  .btn-outline-w:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .hero-visual {
+    position: relative; overflow: hidden;
+  }
+
+  .hero-visual img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    filter: saturate(0.9);
+    opacity: 0; animation: fadeIn 0.9s 0.4s forwards;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 80px; height: 100%;
+    background: linear-gradient(to right, var(--charcoal), transparent);
+    z-index: 2;
+  }
+
+  .hero-stats {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; gap: 2px; z-index: 10;
+    opacity: 0; animation: slideIn 0.7s 0.8s forwards;
+  }
+
+  .stat-pill {
+    background: rgba(255,255,255,0.95); padding: 14px 24px;
+    text-align: center; min-width: 120px;
+  }
+
+  .stat-pill:first-child { border-radius: 100px 0 0 100px; }
+  .stat-pill:last-child { border-radius: 0 100px 100px 0; }
+
+  .stat-pill .num {
+    font-family: 'Syne', sans-serif; font-size: 1.5rem;
+    font-weight: 800; color: var(--rust); line-height: 1;
+  }
+
+  .stat-pill .lbl {
+    font-size: 0.72rem; color: var(--mid); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-top: 4px;
+  }
+
+  /* SERVIÇOS */
+  .servicos {
+    padding: 100px 64px;
+    background: var(--sand);
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--rust); color: var(--white);
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 20px;
+  }
+
+  .section-h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800;
+    letter-spacing: -0.03em; color: var(--charcoal);
+    line-height: 1.05; margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem; color: var(--mid); font-weight: 300;
+    line-height: 1.8; max-width: 520px;
+  }
+
+  .serv-header { margin-bottom: 64px; }
+
+  .serv-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .serv-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+  }
+
+  .serv-card:hover { transform: translateY(-8px); box-shadow: 0 32px 64px rgba(0,0,0,0.1); }
+
+  .serv-img { height: 200px; overflow: hidden; }
+  .serv-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .serv-card:hover .serv-img img { transform: scale(1.08); }
+
+  .serv-body { padding: 24px; }
+
+  .serv-body h3 {
+    font-family: 'Syne', sans-serif; font-size: 1.1rem;
+    font-weight: 700; margin-bottom: 8px; color: var(--charcoal);
+  }
+
+  .serv-body p { font-size: 0.85rem; color: var(--mid); line-height: 1.7; }
+
+  .serv-tag {
+    display: inline-block; margin-top: 16px;
+    background: var(--light); color: var(--teal);
+    font-size: 0.75rem; font-weight: 700; padding: 5px 14px;
+    border-radius: 100px; letter-spacing: 0.06em;
+  }
+
+  /* SOBRE */
+  .sobre {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--teal);
+  }
+
+  .sobre-imgs {
+    position: relative; overflow: hidden; min-height: 560px;
+  }
+
+  .sobre-imgs img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.85) brightness(0.9);
+  }
+
+  .sobre-imgs-overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(45,125,138,0.7), transparent);
+  }
+
+  .sobre-content {
+    padding: 80px 64px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .sobre-content .section-tag { background: rgba(255,255,255,0.2); }
+  .sobre-content .section-h2 { color: var(--white); }
+  .sobre-content .section-sub { color: rgba(255,255,255,0.7); max-width: 100%; margin-bottom: 40px; }
+
+  .sobre-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+
+  .sobre-list li {
+    display: flex; align-items: center; gap: 14px;
+    color: rgba(255,255,255,0.85); font-size: 0.95rem;
+  }
+
+  .sobre-list li::before {
+    content: '✓';
+    width: 28px; height: 28px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    color: var(--white);
+  }
+
+  /* DEPOIMENTOS */
+  .depoimentos {
+    padding: 100px 64px;
+    background: var(--light);
+  }
+
+  .dep-header { text-align: center; max-width: 520px; margin: 0 auto 60px; }
+
+  .dep-slider {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  .dep-card {
+    background: var(--white); border-radius: 20px; padding: 36px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+
+  .dep-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(0,0,0,0.08); }
+
+  .dep-pet-type {
+    position: absolute; top: 24px; right: 24px;
+    background: var(--light); color: var(--rust);
+    font-size: 1.2rem; width: 40px; height: 40px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+
+  .dep-stars { color: #FFB400; font-size: 1.1rem; margin-bottom: 16px; }
+  .dep-text { font-size: 0.92rem; line-height: 1.8; color: var(--mid); margin-bottom: 24px; font-style: italic; }
+
+  .dep-avatar {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .dep-avatar-img {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; overflow: hidden;
+  }
+
+  .dep-avatar-img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .dep-name { font-weight: 700; font-size: 0.9rem; color: var(--charcoal); }
+  .dep-pet { font-size: 0.78rem; color: var(--mid); }
+
+  /* CTA */
+  .cta {
+    background: var(--rust);
+    padding: 100px 64px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  .cta::before, .cta::after {
+    content: '🐾';
+    font-size: 12rem;
+    position: absolute; opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .cta::before { top: -30px; left: -30px; transform: rotate(-20deg); }
+  .cta::after { bottom: -30px; right: -30px; transform: rotate(30deg); }
+
+  .cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 4rem); font-weight: 800;
+    color: var(--white); letter-spacing: -0.03em;
+    margin-bottom: 16px; position: relative; z-index: 2;
+  }
+
+  .cta p {
+    color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 48px;
+    font-weight: 300; position: relative; z-index: 2;
+  }
+
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 2; }
+
+  .btn-white {
+    background: var(--white); color: var(--rust);
+    padding: 16px 40px; border-radius: 100px; font-size: 0.95rem;
+    font-weight: 700; font-family: 'Syne', sans-serif;
+    text-decoration: none; transition: all 0.3s;
+  }
+
+  .btn-white:hover { background: var(--charcoal); color: var(--white); transform: scale(1.04); }
+
+  .btn-wpp-dark {
+    background: rgba(255,255,255,0.15); color: var(--white);
+    padding: 16px 40px; border-radius: 100px; font-size: 0.95rem;
+    font-weight: 700; font-family: 'Syne', sans-serif;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; gap: 10px; transition: all 0.3s;
+  }
+
+  .btn-wpp-dark:hover { background: rgba(255,255,255,0.25); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 56px 64px 32px;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-brand .logo { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+  .footer-brand .logo span { color: var(--rust); }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+
+  .footer-col h4 { color: var(--white); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.88rem; transition: color 0.3s; }
+  .footer-col ul li a:hover { color: var(--rust); }
+
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+
+  /* ANIM */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* NAV MOBILE */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+
+  @media (max-width: 1024px) {
+    .serv-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-content { padding: 60px 24px 48px; }
+    .hero-visual { min-height: 360px; }
+    .hero-visual::before { display: none; }
+
+    .serv-grid { grid-template-columns: 1fr; padding: 0; }
+    .servicos { padding: 64px 24px; }
+
+    .sobre { grid-template-columns: 1fr; }
+    .sobre-imgs { min-height: 300px; }
+    .sobre-content { padding: 48px 24px; }
+
+    .depoimentos { padding: 64px 24px; }
+    .dep-slider { grid-template-columns: 1fr; }
+
+    .cta { padding: 80px 24px; }
+
+    footer { padding: 48px 24px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+
+    .hero-stats { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Pata<span>Feliz</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#cta" class="nav-pill">Agendar agora</a></li>
+  </ul>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Pet Shop & Veterinária em Campos do Brejo</div>
+    <h1 class="hero-title">Cuidado<br>que seu<br><span class="highlight">pet</span><br>merece</h1>
+    <p class="hero-desc">Banho, tosa, veterinária, vacinas e muito amor em um só lugar. Porque o seu melhor amigo merece atenção de verdade.</p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5500000000000" class="btn-rust">Agendar serviço</a>
+      <a href="#servicos" class="btn-outline-w">Conhecer serviços</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=900&auto=format&fit=crop&q=80" alt="Pet feliz">
+    <div class="hero-stats">
+      <div class="stat-pill">
+        <div class="num">1.8k+</div>
+        <div class="lbl">Pets atendidos</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num">12</div>
+        <div class="lbl">Anos de amor</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num">4.9★</div>
+        <div class="lbl">Avaliação média</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="serv-header reveal">
+    <span class="section-tag">🐾 O que oferecemos</span>
+    <h2 class="section-h2">Tudo que<br>seu pet precisa</h2>
+    <p class="section-sub">Do banho à consulta veterinária, somos o parceiro completo para a saúde e felicidade do seu animal.</p>
+  </div>
+  <div class="serv-grid">
+    <div class="serv-card reveal">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&auto=format&fit=crop&q=80" alt="Banho e Tosa"></div>
+      <div class="serv-body">
+        <h3>Banho & Tosa</h3>
+        <p>Higiene completa com produtos premium e muito carinho. Deixamos seu pet cheiroso e bonito.</p>
+        <span class="serv-tag">A partir de R$40</span>
+      </div>
+    </div>
+    <div class="serv-card reveal">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&auto=format&fit=crop&q=80" alt="Veterinária"></div>
+      <div class="serv-body">
+        <h3>Consulta Veterinária</h3>
+        <p>Clínico geral com agendamento fácil. Cuide da saúde do seu pet com regularidade e tranquilidade.</p>
+        <span class="serv-tag">A partir de R$90</span>
+      </div>
+    </div>
+    <div class="serv-card reveal">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&auto=format&fit=crop&q=80" alt="Creche Pet"></div>
+      <div class="serv-body">
+        <h3>Hotel & Creche</h3>
+        <p>Seu pet em boas mãos enquanto você viaja ou trabalha. Espaço seguro, limpo e cheio de brincadeiras.</p>
+        <span class="serv-tag">A partir de R$60/dia</span>
+      </div>
+    </div>
+    <div class="serv-card reveal">
+      <div class="serv-img"><img src="https://images.unsplash.com/photo-1548802673-380ab8ebc7b7?w=600&auto=format&fit=crop&q=80" alt="Loja Pet"></div>
+      <div class="serv-body">
+        <h3>Loja & Acessórios</h3>
+        <p>Ração premium, brinquedos, coleiras, caminhas e tudo que seu bichinho precisa pra ser feliz.</p>
+        <span class="serv-tag">Variedade enorme</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-imgs reveal">
+    <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=800&auto=format&fit=crop&q=80" alt="Equipe PataFeliz">
+    <div class="sobre-imgs-overlay"></div>
+  </div>
+  <div class="sobre-content reveal">
+    <span class="section-tag">Quem somos</span>
+    <h2 class="section-h2">12 anos<br>cuidando com amor</h2>
+    <p class="section-sub">Fundada em 2012 em Campos do Brejo, a PataFeliz nasceu da paixão da veterinária Marina Alves pelos animais. O que começou como um pet shop simples, hoje é o centro de referência em saúde e bem-estar animal da cidade.</p>
+    <ul class="sobre-list">
+      <li>Equipe treinada e apaixonada por animais</li>
+      <li>Ambiente limpo, seguro e livre de estresse</li>
+      <li>Veterinária com atendimento de emergência</li>
+      <li>Produtos de qualidade, sem aditivos nocivos</li>
+      <li>Acompanhamento humanizado de cada pet</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos" id="depoimentos">
+  <div class="dep-header reveal">
+    <span class="section-tag">Amor dos tutores</span>
+    <h2 class="section-h2">Eles confiam na PataFeliz</h2>
+  </div>
+  <div class="dep-slider">
+    <div class="dep-card reveal">
+      <div class="dep-pet-type">🐕</div>
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Levo meu Duque aqui há 5 anos. Banho, tosa, vacinas... tudo impecável. A equipe conhece ele pelo nome e ele adora ir. Isso diz tudo!</p>
+      <div class="dep-avatar">
+        <div class="dep-avatar-img"><img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=100&auto=format&fit=crop&q=80" alt="Cliente"></div>
+        <div>
+          <div class="dep-name">Carlos Henrique</div>
+          <div class="dep-pet">Tutor do Duque (Golden, 5 anos)</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-pet-type">🐈</div>
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Minha gata Mel é muito estressada com veterinários. Aqui foi diferente — a equipe foi super delicada e ela ficou calma. Recomendo de olhos fechados!</p>
+      <div class="dep-avatar">
+        <div class="dep-avatar-img"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80" alt="Cliente"></div>
+        <div>
+          <div class="dep-name">Priscila Nunes</div>
+          <div class="dep-pet">Tutora da Mel (Persa, 3 anos)</div>
+        </div>
+      </div>
+    </div>
+    <div class="dep-card reveal">
+      <div class="dep-pet-type">🐇</div>
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-text">Deixei meu coelho no hotel por uma semana de viagem. Voltei e ele estava gordo e feliz. Ótimo cuidado, fotos diárias no WhatsApp. Nota 10!</p>
+      <div class="dep-avatar">
+        <div class="dep-avatar-img"><img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&auto=format&fit=crop&q=80" alt="Cliente"></div>
+        <div>
+          <div class="dep-name">Thiago Rezende</div>
+          <div class="dep-pet">Tutor do Pipoca (Coelho, 2 anos)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <h2 class="reveal">Seu pet merece o melhor.<br>Agende agora.</h2>
+  <p class="reveal">Entre em contato pelo WhatsApp e garanta o horário ideal para você e seu bichinho.</p>
+  <div class="cta-btns reveal">
+    <a href="https://wa.me/5500000000000?text=Oi!%20Quero%20agendar%20um%20serviço%20para%20meu%20pet." class="btn-wpp-dark">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+      WhatsApp
+    </a>
+    <a href="tel:0000000000" class="btn-white">Ligar agora</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Pata<span>Feliz</span></div>
+      <p>Pet Shop & Veterinária com amor desde 2012. Campos do Brejo, MG.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Banho & Tosa</a></li>
+        <li><a href="#">Veterinária</a></li>
+        <li><a href="#">Hotel Pet</a></li>
+        <li><a href="#">Creche</a></li>
+        <li><a href="#">Loja</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre nós</a></li>
+        <li><a href="#">Equipe</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">(00) 9 9000-0000</a></li>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">patafeliz@email.com</a></li>
+        <li><a href="#">Rua dos Ipês, 330 – Centro</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 PataFeliz. Todos os direitos reservados.</p>
+    <p>Campos do Brejo – MG</p>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
